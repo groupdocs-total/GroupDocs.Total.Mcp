@@ -43,6 +43,28 @@
               "isSecret": false
             }
           }
+        },
+        {
+          "name": "GROUPDOCS_METERED_PUBLIC_KEY",
+          "value": "{metered_public_key}",
+          "variables": {
+            "metered_public_key": {
+              "description": "Metered (pay-per-use) public key. Requires GROUPDOCS_METERED_PRIVATE_KEY as well. Takes precedence over GROUPDOCS_LICENSE_PATH. Metered mode reports usage to GroupDocs servers, so it needs outbound connectivity.",
+              "isRequired": false,
+              "isSecret": false
+            }
+          }
+        },
+        {
+          "name": "GROUPDOCS_METERED_PRIVATE_KEY",
+          "value": "{metered_private_key}",
+          "variables": {
+            "metered_private_key": {
+              "description": "Metered (pay-per-use) private key. Treat as a secret: supply it via an environment variable or a secret store, never hardcoded in a committed MCP client config.",
+              "isRequired": false,
+              "isSecret": true
+            }
+          }
         }
       ]
     }

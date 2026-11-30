@@ -37,16 +37,17 @@ Images are multi-arch (`linux/amd64` + `linux/arm64`), tagged `latest` plus an
 immutable version tag per release (e.g. `:26.9.0`). To pin, replace `:latest`
 with the version tag - recommended for shared configs and CI.
 
-## Available MCP Tools (38 total)
+## Available MCP Tools (39 total)
 
 Tools follow `{Product}{Verb}{Noun}` PascalCase to disambiguate across domains. Cross-product tools stay short.
 
-### Cross-product (2)
+### Cross-product (3)
 
 | Tool | Description |
 |---|---|
 | `GetDocumentInfo` | File type, page count, size as JSON for any document (170+ formats via Parser engine) |
 | `GetDocumentPageImage` | Render up to 5 pages as inline PNG images (Viewer engine, 170+ formats) |
+| `get_license_status` | Which licensing mode is active, and under metered the consumed quantity and remaining credit |
 
 ### Annotation (8)
 
@@ -124,11 +125,53 @@ for production use.** Without one the server runs in **evaluation mode**:
 
 - Each bundled engine applies its own evaluation limits: output watermarks / evaluation notices, page limits, and per-process document-open caps (1-15 documents depending on the engine).
 
-To lift the limits, mount your `GroupDocs.Total.lic` into the container and point
-`GROUPDOCS_LICENSE_PATH` at it (see the Claude Desktop example above):
+One license, or one metered key pair, covers **every** bundled engine — you do not configure
+them per product.
+
+**License file** — mount your `GroupDocs.Total.lic` into the container and point
+`GROUPDOCS_LICENSE_PATH` at it (see the Claude Desktop example above). Works offline.
+
+**Metered (pay-per-use)** — set both `GROUPDOCS_METERED_PUBLIC_KEY` and
+`GROUPDOCS_METERED_PRIVATE_KEY`. You are billed for what you actually process, which suits AI
+agents well because their usage is bursty and hard to predict up front. If both a metered key pair
+and a license file are configured, **metered wins** and the file is ignored.
+
+> **Metered mode needs outbound connectivity.** Usage is reported to GroupDocs servers, so
+> air-gapped or firewalled deployments must allow that egress — or use a license file instead.
+
+Usage is metered against your GroupDocs **account**, not per bundled product, so the figures below
+are the same whichever engine did the work.
+
+Call the **`get_license_status`** tool at any time to see which mode is active, and — under
+metered — the consumed quantity and remaining credit.
+
+### Keeping the private key out of your config
+
+The metered private key is a secret. MCP client configs are plain files on disk, and a
+project-scoped `.mcp.json` is committed by convention, so prefer, in order:
+
+1. **Set the variables in your OS environment and leave them out of the config entirely.** An
+   stdio MCP server inherits its client's environment, so this works in every client.
+   On macOS note that an app launched from Finder does not inherit shell exports — use
+   `launchctl setenv`, or launch the client from a terminal.
+2. **Reference them indirectly** if your client supports it (Claude Code expands `${VAR}`;
+   VS Code uses `${env:VAR}` and `${input:...}`).
+3. **A literal value in a user-scoped config** (for example `~/.claude.json`) is acceptable for a
+   single developer.
+4. **Never** commit a literal key in a project-scoped `.mcp.json`.
+
+For Docker, forward the values without writing them into any file:
+
+```bash
+docker run --rm -i \
+  -e GROUPDOCS_METERED_PUBLIC_KEY -e GROUPDOCS_METERED_PRIVATE_KEY \
+  -v /path/to/documents:/data \
+  ghcr.io/groupdocs-total/total-net-mcp:latest
+```
 
 - [Get a free 30-day temporary license](https://purchase.groupdocs.com/temporary-license/)
 - [Purchase a license](https://purchase.groupdocs.com/pricing/total/net) | [Product page](https://products.groupdocs.com/total/net/)
+- [About metered licensing](https://purchase.groupdocs.com/faqs/licensing/metered/)
 
 ## Configuration
 
@@ -137,6 +180,8 @@ To lift the limits, mount your `GroupDocs.Total.lic` into the container and poin
 | `GROUPDOCS_MCP_STORAGE_PATH` | Base folder for input and output files | current directory |
 | `GROUPDOCS_MCP_OUTPUT_PATH` | *(Optional)* separate folder for output files | `GROUPDOCS_MCP_STORAGE_PATH` |
 | `GROUPDOCS_LICENSE_PATH` | Path to GroupDocs license file | (evaluation mode) |
+| `GROUPDOCS_METERED_PUBLIC_KEY` | Metered public key. Requires the private key too; takes precedence over the license file | (unset) |
+| `GROUPDOCS_METERED_PRIVATE_KEY` | Metered private key. **Secret** - see [Licensing](#licensing) | (unset) |
 
 ## Usage with Claude Desktop
 
