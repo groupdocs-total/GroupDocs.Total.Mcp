@@ -4,7 +4,7 @@ Running list of ideas, planned work, and known limitations for the
 GroupDocs.Total MCP server. Grouped by topic. Terse on purpose — each line is
 a ticket, not an essay. `[ ]` = open, `[x]` = shipped (kept for context).
 
-**Current surface (26.12.0):** 38 tools across 10 product families, consistently family-prefixed
+**Current surface (26.12.1):** 38 tools across 10 product families, consistently family-prefixed
 (`watermark_add_watermark`, `parser_extract_text`, `signature_sign`, …) plus shared
 `get_document_info` / `get_document_page_image`.
 

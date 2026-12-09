@@ -12,7 +12,7 @@
 
   <PropertyGroup Label="Package information">
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/groupdocs-total/GroupDocs.Total.Mcp</PackageProjectUrl>
+    <PackageProjectUrl>https://products.groupdocs.com/total/mcp/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/groupdocs-total/GroupDocs.Total.Mcp</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <Authors>GroupDocs Contributors</Authors>
@@ -24,7 +24,7 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Package Versions">
-    <GroupDocsTotalMcp>26.12.0</GroupDocsTotalMcp>
+    <GroupDocsTotalMcp>26.12.1</GroupDocsTotalMcp>
   </PropertyGroup>
 
   <PropertyGroup Label="External Dependency Versions">
@@ -33,6 +33,8 @@
     <MicrosoftExtensionsHosting>10.0.5</MicrosoftExtensionsHosting>
     <ModelContextProtocol>1.1.0</ModelContextProtocol>
     <MicrosoftSourceLinkGithub>10.0.403</MicrosoftSourceLinkGithub>
+    <!-- Security pin over the engine's transitive System.Security.Cryptography.Pkcs 8.0.0; see the csproj. -->
+    <SystemSecurityCryptographyPkcs>10.0.15</SystemSecurityCryptographyPkcs>
     <!-- SkiaSharp: engine pins managed 3.119.0 but transitively pulls the
          old 2.80.1 NativeAssets.Linux.NoDependencies, which is ABI-incompatible
          with managed 3.x. Pin BOTH packages to matching 3.119.4 so the Linux

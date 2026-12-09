@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/groupdocs-total/GroupDocs.Total.Mcp/security/advisories/new
     about: Please report vulnerabilities privately — not as public issues. See SECURITY.md.
   - name: GroupDocs support forum
-    url: https://forum.groupdocs.com/
+    url: https://forum.groupdocs.com/c/total/
     about: Questions about the underlying GroupDocs.Total engine, licensing, or purchases.
