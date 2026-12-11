@@ -8,6 +8,9 @@ Unified MCP server that exposes the full [GroupDocs.Total](https://products.grou
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/groupdocs-total/GroupDocs.Total.Mcp/blob/main/LICENSE)
 
 **[Product page](https://products.groupdocs.com/total/mcp/)** ·
+[Documentation](https://docs.groupdocs.com/total/mcp/) ·
+[Tools reference](https://docs.groupdocs.com/total/mcp/tools-reference/) ·
+[Use cases](https://docs.groupdocs.com/total/mcp/use-cases/) ·
 [Free support forum](https://forum.groupdocs.com/c/total/) ·
 [Temporary license](https://purchase.groupdocs.com/temporary-license/)
 
@@ -38,7 +41,7 @@ docker run --rm -i \
 ```
 
 Images are multi-arch (`linux/amd64` + `linux/arm64`), tagged `latest` plus an
-immutable version tag per release (e.g. `:26.12.1`). To pin, replace `:latest`
+immutable version tag per release (e.g. `:26.12.2`). To pin, replace `:latest`
 with the version tag - recommended for shared configs and CI.
 
 ## Available MCP Tools (39 total)
@@ -238,6 +241,14 @@ docker compose up
 Edit `docker/docker-compose.yml` to point volumes at your local documents folder.
 
 ## Documentation & guides
+
+- [Getting started](https://docs.groupdocs.com/total/mcp/getting-started/)
+- [Install in AI clients](https://docs.groupdocs.com/total/net/mcp/install-in-ai-clients/)
+- [Tools reference](https://docs.groupdocs.com/total/mcp/tools-reference/)
+- [Use cases](https://docs.groupdocs.com/total/mcp/use-cases/)
+- [Supported formats](https://docs.groupdocs.com/total/mcp/supported-formats/)
+- [What's new](https://docs.groupdocs.com/total/mcp/whats-new/)
+- [All GroupDocs MCP servers](https://docs.groupdocs.com/total/mcp/servers/)
 
 ### Deployment how-tos and the integration suite
 

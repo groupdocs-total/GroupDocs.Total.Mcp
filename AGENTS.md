@@ -6,7 +6,7 @@ Brief orientation for AI coding agents (Claude Code, Copilot, Cursor, Aider, Amp
 
 A **unified MCP server** for [GroupDocs.Total for .NET](https://products.groupdocs.com/total) — bundles 10 GroupDocs product engines (Annotation, Comparison, Conversion, Markdown, Merger, Metadata, Parser, Redaction, Signature, Watermark) plus cross-product document-info and page-preview tools, exposed via a single MCP endpoint to AI agents.
 
-Published to NuGet as `GroupDocs.Total.Mcp` with the `McpServer` package type, and to `ghcr.io/groupdocs-total/total-net-mcp` + `docker.io/groupdocs/total-net-mcp` as a container image.
+Published as a container image only, to `ghcr.io/groupdocs-total/total-net-mcp` (the package is over nuget.org's 250 MB limit, so it is not on NuGet; the MCP Registry entry is an OCI package). Documentation: https://docs.groupdocs.com/total/mcp/
 
 **Designed to be used standalone.** Do not attach the per-product MCPs (GroupDocs.Annotation.Mcp, GroupDocs.Signature.Mcp, …) alongside — they ship overlapping tools.
 

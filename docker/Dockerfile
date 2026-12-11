@@ -39,11 +39,11 @@ ARG VERSION=dev
 # is too big for NuGet (>250 MB). Revert plan: .github/workflows/publish_prod.yml.
 LABEL io.modelcontextprotocol.server.name="io.github.groupdocs-total/groupdocs-total-mcp" \
       org.opencontainers.image.title="GroupDocs.Total.Mcp" \
-      org.opencontainers.image.description="Unified MCP server exposing GroupDocs.Total for .NET as 38 AI-callable tools across 10 product domains (Annotation, Comparison, Conversion, Markdown, Merger, Metadata, Parser, Redaction, Signature, Watermark) + cross-product GetDocumentInfo and GetDocumentPageImage. One MCP endpoint, no per-product server attachments needed." \
+      org.opencontainers.image.description="Unified MCP server exposing GroupDocs.Total for .NET as 39 AI-callable tools across 10 product domains (Annotation, Comparison, Conversion, Markdown, Merger, Metadata, Parser, Redaction, Signature, Watermark) plus cross-product document inspection, page preview and license status. One MCP endpoint, no per-product server attachments needed." \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.source="https://github.com/groupdocs-total/GroupDocs.Total.Mcp" \
       org.opencontainers.image.url="https://products.groupdocs.com/total/mcp/" \
-      org.opencontainers.image.documentation="https://github.com/groupdocs-total/GroupDocs.Total.Mcp#readme" \
+      org.opencontainers.image.documentation="https://docs.groupdocs.com/total/mcp/" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.vendor="Aspose Pty Ltd"
 
