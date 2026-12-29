@@ -12,12 +12,12 @@ namespace GroupDocs.Total.Mcp;
 /// </summary>
 /// <remarks>
 /// GroupDocs.Total ships every engine inside a single assembly, and that shapes both halves of
-/// this class differently — verified by reflecting over GroupDocs.Total 26.6.0:
+/// this class differently — verified by reflecting over GroupDocs.Total 26.12.0:
 ///
 /// <list type="bullet">
 /// <item><b>License file.</b> <c>GroupDocs.Total.License.SetLicense</c> is a static, bundle-wide
 /// entry point, so one call licenses everything. Confirmed against a real license: after that one
-/// call, engines that expose <c>IsLicensed</c> (Conversion, Assembly) both report <c>true</c>.</item>
+/// call, engines that expose <c>IsLicensed</c> (Conversion, Assembly, Redaction) all report <c>true</c>.</item>
 /// <item><b>Metered.</b> There is deliberately no <c>GroupDocs.Total.Metered</c>. The assembly
 /// exposes 14 per-product <c>Metered</c> classes and no bundle-wide one, so the key pair has to be
 /// handed to each engine individually.</item>

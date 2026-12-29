@@ -26,4 +26,10 @@
     <ProjectReference Include="..\GroupDocs.Total.Mcp\GroupDocs.Total.Mcp.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Files the certificate tests sign and the OCR test reads. Test certificates are generated in-process
+         (see SignatureSignToolCertificateTests), so nothing secret is committed and nothing expires. -->
+    <Content Include="TestData\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

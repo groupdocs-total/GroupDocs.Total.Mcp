@@ -137,10 +137,10 @@ jobs:
       # ───────────────────────────────────────────────────────────────────────────
       # DOCKER-FIRST WORKAROUND — REVERT TO NUGET WHEN THE ENGINE FITS UNDER 250 MB
       #
-      # GroupDocs.Total bundles every engine, including GroupDocs.Parser whose managed
-      # DLL embeds ~234 MB of ONNX models — so GroupDocs.Total.dll alone is ~314 MB and
-      # the packed nupkg is ~393 MB, over NuGet.org's 250 MB hard limit. Until upstream
-      # ships model-externalized / "lite" engines that pack under 250 MB, this product is
+      # GroupDocs.Total bundles every engine: GroupDocs.Total.dll alone is ~321 MB, and
+      # with Parser's OCR models (GroupDocs.Parser.Assets) and the native libraries for all
+      # platforms the packed nupkg is ~524 MB, over NuGet.org's 250 MB hard limit. Until
+      # upstream ships engines that pack under 250 MB, this product is
       # released via Docker/GHCR + the MCP Registry (OCI) instead of NuGet.
       #
       # TO REVERT to the standard NuGet flow (identical to the other GroupDocs MCP products):
@@ -164,7 +164,8 @@ jobs:
         shell: pwsh
         run: |
           # NuGet.org rejects packages over 250 MB (HTTP 413). GroupDocs.Total bundles
-          # every engine (incl. Parser's embedded ONNX models) so its nupkg is ~390 MB.
+          # every engine, Parser's OCR models and native libraries for all platforms, so its
+          # nupkg is ~524 MB.
           # Detect that and skip the NuGet push — the release still ships via Docker/GHCR
           # + the MCP Registry (OCI). All other channels are unaffected.
           $limitBytes = 250MB

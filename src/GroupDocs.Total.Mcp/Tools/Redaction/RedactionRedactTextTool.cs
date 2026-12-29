@@ -49,7 +49,7 @@ public static class RedactionRedactTextTool
         var ms = new MemoryStream();
         try
         {
-            redactor.Save(ms, new RasterizationOptions { Enabled = false });
+            redactor.Save(ms, new SaveOptions { RasterizeToPDF = false });
 
             var savedPath = await storage.WriteFileAsync(outputName, ms.ToArray(), rewrite: true);
             var line = await output.BuildFileOutputAsync(savedPath, $"Redacted document (status: {result.Status})");

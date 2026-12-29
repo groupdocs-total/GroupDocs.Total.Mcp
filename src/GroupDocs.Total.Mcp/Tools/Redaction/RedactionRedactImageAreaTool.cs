@@ -6,6 +6,11 @@ using GroupDocs.Redaction;
 using GroupDocs.Redaction.Options;
 using GroupDocs.Redaction.Redactions;
 using ModelContextProtocol.Server;
+// GroupDocs.Redaction 26.9 removed the System.Drawing-typed ImageAreaRedaction and
+// RegionReplacementOptions overloads; the engine has its own drawing types now.
+using GdColor = GroupDocs.Redaction.Options.Drawing.Color;
+using GdPoint = GroupDocs.Redaction.Options.Drawing.Point;
+using GdSize = GroupDocs.Redaction.Options.Drawing.Size;
 
 namespace GroupDocs.Total.Mcp.Tools.Redaction;
 
@@ -36,8 +41,8 @@ public static class RedactionRedactImageAreaTool
 
         var fillColor = ParseColor(color);
         var redaction = new ImageAreaRedaction(
-            new Point(x, y),
-            new RegionReplacementOptions(fillColor, new Size(width, height)));
+            new GdPoint(x, y),
+            new RegionReplacementOptions(fillColor, new GdSize(width, height)));
 
         var loadOptions = new LoadOptions { Password = password };
         using var redactor = new Redactor(resolved.Stream, loadOptions);
@@ -58,7 +63,7 @@ public static class RedactionRedactImageAreaTool
         var ms = new MemoryStream();
         try
         {
-            redactor.Save(ms, new RasterizationOptions { Enabled = false });
+            redactor.Save(ms, new SaveOptions { RasterizeToPDF = false });
 
             var savedPath = await storage.WriteFileAsync(outputName, ms.ToArray(), rewrite: true);
             var line = await output.BuildFileOutputAsync(savedPath,
@@ -73,9 +78,14 @@ public static class RedactionRedactImageAreaTool
         }
     }
 
-    private static Color ParseColor(string color)
+    private static GdColor ParseColor(string color)
     {
-        try { return ColorTranslator.FromHtml(color); }
-        catch { return Color.Black; }
+        // ColorTranslator parses both named colors and hex ('#RRGGBB').
+        try
+        {
+            var c = ColorTranslator.FromHtml(color);
+            return GdColor.FromArgb(c.A, c.R, c.G, c.B);
+        }
+        catch { return GdColor.Black; }
     }
 }

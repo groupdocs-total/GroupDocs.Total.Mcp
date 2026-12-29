@@ -10,13 +10,13 @@ Published as a container image only, to `ghcr.io/groupdocs-total/total-net-mcp` 
 
 **Designed to be used standalone.** Do not attach the per-product MCPs (GroupDocs.Annotation.Mcp, GroupDocs.Signature.Mcp, …) alongside — they ship overlapping tools.
 
-## MCP tools exposed (38 total)
+## MCP tools exposed (39 total)
 
 Tool names follow `{Product}{Verb}{Noun}` PascalCase to disambiguate across the 10 bundled domains. Cross-product tools stay short. Every `[Description]` opens with `[GroupDocs.<Product>]` so AI agents can identify the owning product.
 
 | Domain | # | Tools |
 |---|--:|---|
-| Cross-product | 2 | `GetDocumentInfo` (Parser engine), `GetDocumentPageImage` (Viewer engine) |
+| Cross-product | 3 | `GetDocumentInfo` (Parser engine), `GetDocumentPageImage` (Viewer engine), `get_license_status` (comes with `GroupDocs.Mcp.Core`) |
 | Annotation | 8 | `AnnotationAddAnnotation`, `AnnotationGetAnnotations`, `AnnotationUpdateAnnotation`, `AnnotationRemoveAnnotations`, `AnnotationAddReply`, `AnnotationRemoveReplies`, `AnnotationImportAnnotations`, `AnnotationExportAnnotations` |
 | Signature | 7 | `SignatureSign`, `SignatureVerify`, `SignatureSearchTextSignatures`, `SignatureSearchBarcodes`, `SignatureSearchQrCodes`, `SignatureSearchDigitalSignatures`, `SignatureSearchImageSignatures` |
 | Comparison | 1 | `ComparisonCompare` |
@@ -60,7 +60,8 @@ docker/Dockerfile                                          ← multi-stage, libg
 - `GroupDocs.Mcp.Core` + `GroupDocs.Mcp.Local.Storage` — infrastructure NuGet packages.
 - `ModelContextProtocol` 1.1.0 — MCP SDK for .NET.
 - `Microsoft.Extensions.Hosting` — host builder for the stdio server.
-- `SkiaSharp` + `SkiaSharp.NativeAssets.Linux.NoDependencies` — pinned to matching `3.119.4`. Total 26.6.0's transitive SkiaSharp is already 3.x but some older transitives may pull 2.x native assets; the explicit pin keeps Linux resolution coherent.
+- `GroupDocs.Parser.Assets` — 129 MB of OCR models, a dependency of `GroupDocs.Total`. Keep it: `ParserExtractText` reads images with OCR. `GroupDocs.Parser.Mcp` leaves it out to stay under NuGet.org's size limit, which does not matter here.
+- No pins for `SkiaSharp`, its Linux natives or `System.Security.Cryptography.Pkcs`: `GroupDocs.Total` 26.12.0 brings a matching SkiaSharp 4.155.3 pair and the patched Pkcs 8.0.2, and an older pin breaks the restore (NU1605). After an engine bump, check with `dotnet list package --include-transitive --vulnerable`.
 
 We deliberately do NOT reference the per-product `GroupDocs.{Product}.Mcp` NuGet packages — they are `PackAsTool=true` packages and cannot be consumed as libraries. Tools live as vendored sources inside this project.
 

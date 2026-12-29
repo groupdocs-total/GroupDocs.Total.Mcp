@@ -29,7 +29,7 @@ Unified MCP server that exposes the full [GroupDocs.Total](https://products.grou
 > Cursor, Windsurf, Cline, and JetBrains Rider live in [`install/generated/`](https://github.com/groupdocs-total/GroupDocs.Total.Mcp/tree/main/install/generated/).
 <!-- install-buttons:end -->
 
-**This product ships via Docker (GHCR) only.** GroupDocs.Total bundles every engine (including Parser's embedded ONNX models), so the packed tool far exceeds NuGet.org's 250 MB limit - so `dnx` and
+**This product ships via Docker (GHCR) only.** GroupDocs.Total bundles every engine, Parser's OCR models and native libraries for all platforms, so the packed tool far exceeds NuGet.org's 250 MB limit - so `dnx` and
 `dotnet tool install` are **not available** for it. When upstream ships a
 slimmer engine that packs under the limit, the standard NuGet flow returns
 (see the revert notes in `.github/workflows/publish_prod.yml`).
@@ -41,7 +41,7 @@ docker run --rm -i \
 ```
 
 Images are multi-arch (`linux/amd64` + `linux/arm64`), tagged `latest` plus an
-immutable version tag per release (e.g. `:26.12.2`). To pin, replace `:latest`
+immutable version tag per release (e.g. `:26.12.3`). To pin, replace `:latest`
 with the version tag - recommended for shared configs and CI.
 
 ## Available MCP Tools (39 total)
@@ -130,7 +130,7 @@ Tools follow `{Product}{Verb}{Noun}` PascalCase to disambiguate across domains. 
 **The MCP server itself is MIT; the underlying GroupDocs engines require a license
 for production use.** Without one the server runs in **evaluation mode**:
 
-- Each bundled engine applies its own evaluation limits: output watermarks / evaluation notices, page limits, and per-process document-open caps (1-15 documents depending on the engine).
+- Each bundled engine applies its own evaluation limits: output watermarks / evaluation notices, page limits, and caps on the documents one server process can open (for example 10 for Conversion, 15 for Metadata, 25 for Redaction; a restart resets them).
 
 One license, or one metered key pair, covers **every** bundled engine — you do not configure
 them per product.

@@ -54,7 +54,7 @@ public static class RedactionRedactAnnotationsTool
         var ms = new MemoryStream();
         try
         {
-            redactor.Save(ms, new RasterizationOptions { Enabled = false });
+            redactor.Save(ms, new SaveOptions { RasterizeToPDF = false });
 
             var action = deleteAll ? "deleted" : "replaced";
             var savedPath = await storage.WriteFileAsync(outputName, ms.ToArray(), rewrite: true);

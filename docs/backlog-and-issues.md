@@ -4,11 +4,11 @@ Running list of ideas, planned work, and known limitations for the
 GroupDocs.Total MCP server. Grouped by topic. Terse on purpose — each line is
 a ticket, not an essay. `[ ]` = open, `[x]` = shipped (kept for context).
 
-**Current surface (26.12.1):** 38 tools across 10 product families, consistently family-prefixed
+**Current surface (26.12.3):** 39 tools across 10 product families, consistently family-prefixed
 (`watermark_add_watermark`, `parser_extract_text`, `signature_sign`, …) plus shared
-`get_document_info` / `get_document_page_image`.
+`get_document_info` / `get_document_page_image` / `get_license_status`.
 
-**Channel: Docker/GHCR only (OCI).** The packed tool is ≈393 MiB, over NuGet.org's 250 MB limit,
+**Channel: Docker/GHCR only (OCI).** The packed tool is ≈524 MiB, over NuGet.org's 250 MB limit,
 so there is no `dnx` path. Registry entry is registered as `oci`.
 
 ---
@@ -50,16 +50,15 @@ that matter most inside the bundle:
 
 | Family | Inherited issue | Owner repo |
 |---|---|---|
-| Signature | QR payload corruption (data integrity); `verify` unusable; expired certs report valid | `GroupDocs.Signature.Mcp` |
-| Redaction | `erase_metadata` + `redact_image_area` dead on PDF; zero-match reports success | `GroupDocs.Redaction.Mcp` |
-| Annotation | cannot edit annotations in produced files; preview dead on Linux | `GroupDocs.Annotation.Mcp` |
+| Signature | QR payload corruption (data integrity); `verify` unusable; expired certs report valid in `verify` and search (signing with one is refused since 26.12.3) | `GroupDocs.Signature.Mcp` |
+| Redaction | zero-match reports success (`erase_metadata` and `redact_image_area` work on PDF in Total's image, checked with 26.12.3) | `GroupDocs.Redaction.Mcp` |
+| Annotation | cannot edit annotations in produced files; preview dead on Linux; pictures cannot be annotated on Linux ("Out of memory") | `GroupDocs.Annotation.Mcp` |
 | Watermark | search invents hyperlink watermarks, cannot see image ones | `GroupDocs.Watermark.Mcp` |
-| Metadata | PPTX/PPT dead (missing native library) — **verify whether Total's image has it** | `GroupDocs.Metadata.Mcp` |
+| Metadata | PPTX/PPT dead in the standalone image only: Total's image reads and cleans both (checked with 26.12.3) | `GroupDocs.Metadata.Mcp` |
 | Viewer / Markdown | out-of-range page silently "succeeds" | respective repos |
 
-- [ ] **Re-run the per-product checks inside Total once the standalone fixes land** — especially
-      Metadata PPTX, since packaging differs per image and Total's was never verified for that
-      path. **P1**
+- [ ] **Re-run the per-product checks inside Total once the standalone fixes land**, since
+      packaging differs per image. **P1**
 
 ---
 
@@ -94,9 +93,10 @@ that matter most inside the bundle:
       (Docker-first). Total's own CI documents this and *skips the test step*. **P1 — this is the
       single most important item in this file.**
 - [ ] Replace it with container-based tests against the published GHCR image. **P1**
-- [ ] **26 of the 38 tools were never exercised** in the audit (one spot check per family) —
-      annotation, redaction and markdown families plus `merger_split` and the signature searches.
-      **P1**
+- [x] **Every tool exercised** with 26.12.3, by hand: 157 calls against the image, with a license.
+      35 of 39 tools work; `annotation_update_annotation`, `annotation_add_reply`,
+      `annotation_import_annotations` and `annotation_remove_annotations` fail (M1 in the backlog
+      of `GroupDocs.Annotation.Mcp`).
 - [ ] Per-tool Linux smoke test in image CI — 38 calls, and the only way to catch packaging drift
       between Total's image and the standalone ones. **P1**
 - [ ] Add the two mandatory probes: the **`fileName`-only form**, and a **missing file**. **P1**

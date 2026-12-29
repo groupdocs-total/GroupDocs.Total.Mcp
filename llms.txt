@@ -52,7 +52,7 @@ Editor / Assembly / Search are bundled but their MCP tools are NOT exposed in th
 
 ## Licensing
 
-The MCP server is MIT; the underlying GroupDocs engines require a license for production use. Evaluation mode (no license): Each bundled engine applies its own evaluation limits: output watermarks / evaluation notices, page limits, and per-process document-open caps (1-15 documents depending on the engine). Mount GroupDocs.Total.lic into the container and set GROUPDOCS_LICENSE_PATH. Free 30-day temporary license: https://purchase.groupdocs.com/temporary-license/ - purchase: https://purchase.groupdocs.com/pricing/total/net
+The MCP server is MIT; the underlying GroupDocs engines require a license for production use. Evaluation mode (no license): Each bundled engine applies its own evaluation limits: output watermarks / evaluation notices, page limits, and caps on the documents one server process can open (for example 10 for Conversion, 15 for Metadata, 25 for Redaction; a restart resets them). Mount GroupDocs.Total.lic into the container and set GROUPDOCS_LICENSE_PATH. Free 30-day temporary license: https://purchase.groupdocs.com/temporary-license/ - purchase: https://purchase.groupdocs.com/pricing/total/net
 
 ## Key links
 

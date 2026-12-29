@@ -53,4 +53,28 @@ public class ParserExtractTextToolTests
 
         Assert.Equal(new[] { "license", "resolve" }, sequence);
     }
+
+    /// <summary>
+    /// The engine reads text in images with OCR. Its models are in a package of their own,
+    /// GroupDocs.Parser.Assets, and this test fails when that package is left out.
+    /// </summary>
+    [Fact]
+    public async Task ParserExtractText_Image_ReadsTheTextWithOcr()
+    {
+        _resolver
+            .Setup(r => r.ResolveAsync(It.IsAny<FileInput>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(() => new ResolvedFile
+            {
+                FileName = "scan.png",
+                Stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "TestData", "scan.png"))
+            });
+
+        var result = await GroupDocs.Total.Mcp.Tools.Parser.ParserExtractTextTool.ParserExtractText(
+            _resolver.Object,
+            _licenseManager.Object,
+            _output,
+            new FileInput { FilePath = "scan.png" });
+
+        Assert.Contains("Consulting Services Agreement", result);
+    }
 }
