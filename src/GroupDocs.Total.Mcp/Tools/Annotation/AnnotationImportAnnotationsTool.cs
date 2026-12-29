@@ -29,6 +29,7 @@ public static class AnnotationImportAnnotationsTool
         [Description("Password for protected target documents")] string? password = null)
     {
         licenseManager.SetLicense();
+        using var edit = await InPlaceEdit.BeginAsync();
         using var resolved = await resolver.ResolveAsync(file);
         using var resolvedSource = await resolver.ResolveAsync(source);
 
@@ -43,10 +44,10 @@ public static class AnnotationImportAnnotationsTool
                 ? new Annotator(inputMs, loadOptions)
                 : new Annotator(inputMs);
 
-            // Engine has TWO entry points with confusing names:
-            //   ImportAnnotationsFromDocument(path)  — merges annotations from another annotated document
-            //   ExportAnnotationsFromXMLFile(path)   — IMPORTS annotations from an XML file (the name reflects the
-            //                                          original XML side, not the document side)
+            // The engine names its two calls after the XML side:
+            //   ExportAnnotationsFromXMLFile(path)   — reads annotations from an XML file, so this is the import
+            //   ImportAnnotationsFromDocument(path)  — writes the annotations of the open document to an XML file
+            // No call copies annotations from another document: read them there and add them here.
             // Buffer source to a temp file once and dispatch by extension.
             var tempSource = Path.Combine(Path.GetTempPath(), $"gd_mcp_ann_{Guid.NewGuid()}{Path.GetExtension(resolvedSource.FileName)}");
             try
@@ -58,12 +59,18 @@ public static class AnnotationImportAnnotationsTool
                 if (ext == ".xml")
                     annotator.ExportAnnotationsFromXMLFile(tempSource);
                 else
-                    annotator.ImportAnnotationsFromDocument(tempSource);
+                {
+                    using var sourceAnnotator = new Annotator(tempSource);
+                    var imported = sourceAnnotator.Get();
+                    if (imported.Count == 0)
+                        return $"No annotations found in '{resolvedSource.FileName}'.";
+                    annotator.Add(imported);
+                }
 
                 using var outputMs = new MemoryStream();
                 annotator.Save(outputMs);
 
-                var savedPath = await storage.WriteFileAsync(resolved.FileName, outputMs.ToArray(), rewrite: true);
+                var savedPath = await storage.SaveInPlaceAsync(resolved, outputMs.ToArray(), password);
                 var prefix = licenseManager.IsLicensed ? string.Empty : "[Evaluation mode] Output may include watermarks.\n\n";
                 return prefix + await output.BuildFileOutputAsync(savedPath,
                     $"Imported annotations from '{resolvedSource.FileName}' into '{resolved.FileName}'");

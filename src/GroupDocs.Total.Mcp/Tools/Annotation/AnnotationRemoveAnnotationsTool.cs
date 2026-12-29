@@ -30,6 +30,7 @@ public static class AnnotationRemoveAnnotationsTool
         [Description("Password for protected documents")] string? password = null)
     {
         licenseManager.SetLicense();
+        using var edit = await InPlaceEdit.BeginAsync();
         using var resolved = await resolver.ResolveAsync(file);
 
         try
@@ -66,7 +67,7 @@ public static class AnnotationRemoveAnnotationsTool
             using var outputMs = new MemoryStream();
             annotator.Save(outputMs);
 
-            var savedPath = await storage.WriteFileAsync(resolved.FileName, outputMs.ToArray(), rewrite: true);
+            var savedPath = await storage.SaveInPlaceAsync(resolved, outputMs.ToArray(), password);
             var prefix = licenseManager.IsLicensed ? string.Empty : "[Evaluation mode] Output may include watermarks.\n\n";
             return prefix + await output.BuildFileOutputAsync(savedPath,
                 $"Removed {toRemove.Count} annotation(s) from '{resolved.FileName}'");

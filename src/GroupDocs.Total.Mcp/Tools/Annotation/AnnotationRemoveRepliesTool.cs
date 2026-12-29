@@ -30,6 +30,7 @@ public static class AnnotationRemoveRepliesTool
         [Description("Password for protected documents")] string? password = null)
     {
         licenseManager.SetLicense();
+        using var edit = await InPlaceEdit.BeginAsync();
         using var resolved = await resolver.ResolveAsync(file);
 
         try
@@ -54,6 +55,13 @@ public static class AnnotationRemoveRepliesTool
                 idSet = new HashSet<int>(replyIds.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                     .Select(s => int.TryParse(s, out var n) ? n : -1)
                     .Where(n => n >= 0));
+
+                // Ids can repeat: an import brings its own, and programs that do not number replies leave them at 0.
+                var shared = annotations.SelectMany(a => a.Replies ?? []).Where(r => idSet.Contains(r.Id))
+                    .GroupBy(r => r.Id).FirstOrDefault(g => g.Count() > 1);
+                if (shared is not null)
+                    return $"Reply id {shared.Key} belongs to {shared.Count()} replies in '{resolved.FileName}', so nothing was removed. " +
+                           "Pass 'userName' to remove the replies of one user, or neither to remove all replies.";
             }
 
             int removed = 0;
@@ -81,7 +89,7 @@ public static class AnnotationRemoveRepliesTool
             using var outputMs = new MemoryStream();
             annotator.Save(outputMs);
 
-            var savedPath = await storage.WriteFileAsync(resolved.FileName, outputMs.ToArray(), rewrite: true);
+            var savedPath = await storage.SaveInPlaceAsync(resolved, outputMs.ToArray(), password);
             var prefix = licenseManager.IsLicensed ? string.Empty : "[Evaluation mode] Output may include watermarks.\n\n";
             return prefix + await output.BuildFileOutputAsync(savedPath,
                 $"Removed {removed} reply / replies from '{resolved.FileName}'");

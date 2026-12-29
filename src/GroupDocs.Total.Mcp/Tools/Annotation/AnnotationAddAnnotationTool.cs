@@ -78,7 +78,7 @@ public static class AnnotationAddAnnotationTool
             "area"      => new AreaAnnotation      { Message = text, PageNumber = zeroBasedPage, Box = new Rectangle(x, y, 200, 100), CreatedOn = DateTime.Now, Opacity = 0.3, BackgroundColor = 16776960 },
             "point"     => new PointAnnotation     { Message = text, PageNumber = zeroBasedPage, Box = new Rectangle(x, y, 10, 10),   CreatedOn = DateTime.Now },
             "arrow"     => new ArrowAnnotation     { Message = text, PageNumber = zeroBasedPage, Box = new Rectangle(x, y, 200, 50),  CreatedOn = DateTime.Now },
-            "highlight" => new HighlightAnnotation { Message = text, PageNumber = zeroBasedPage, Points = BoxToPoints(x, y, 200, 50), CreatedOn = DateTime.Now, Opacity = 0.5 },
+            "highlight" => new HighlightAnnotation { Message = text, PageNumber = zeroBasedPage, Points = BoxToPoints(x, y, 200, 50), CreatedOn = DateTime.Now, Opacity = 0.5, BackgroundColor = 16776960 }, // without a color it is black
             "underline" => new UnderlineAnnotation { Message = text, PageNumber = zeroBasedPage, Points = BoxToPoints(x, y, 200, 50), CreatedOn = DateTime.Now },
             "strikeout" => new StrikeoutAnnotation { Message = text, PageNumber = zeroBasedPage, Points = BoxToPoints(x, y, 200, 50), CreatedOn = DateTime.Now },
             _ => throw new ArgumentException($"Unknown annotation type '{type}'. Supported: textfield, area, point, arrow, highlight, underline, strikeout.")

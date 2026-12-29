@@ -32,6 +32,7 @@ public static class AnnotationAddReplyTool
         [Description("Password for protected documents")] string? password = null)
     {
         licenseManager.SetLicense();
+        using var edit = await InPlaceEdit.BeginAsync();
         using var resolved = await resolver.ResolveAsync(file);
 
         try
@@ -54,6 +55,8 @@ public static class AnnotationAddReplyTool
             target.Replies ??= new List<Reply>();
             target.Replies.Add(new Reply
             {
+                // The engine does not number replies, and remove_replies needs an id that is unique in the document.
+                Id        = annotations.SelectMany(a => a.Replies ?? []).Select(r => r.Id).DefaultIfEmpty().Max() + 1,
                 Comment   = comment,
                 RepliedOn = DateTime.Now,
                 User      = new User { Name = userName },
@@ -64,7 +67,7 @@ public static class AnnotationAddReplyTool
             using var outputMs = new MemoryStream();
             annotator.Save(outputMs);
 
-            var savedPath = await storage.WriteFileAsync(resolved.FileName, outputMs.ToArray(), rewrite: true);
+            var savedPath = await storage.SaveInPlaceAsync(resolved, outputMs.ToArray(), password);
             var prefix = licenseManager.IsLicensed ? string.Empty : "[Evaluation mode] Output may include watermarks.\n\n";
             return prefix + await output.BuildFileOutputAsync(savedPath,
                 $"Added reply to annotation {annotationId} in '{resolved.FileName}' by {userName}");

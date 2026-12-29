@@ -41,7 +41,7 @@ src/                                                       ← all projects + sl
       Common/                                              ← cross-product tools
         GetDocumentInfoTool.cs
         GetDocumentPageImageTool.cs
-      Annotation/                                          ← 8 Annotation tools (vendored from standalone)
+      Annotation/                                          ← 8 Annotation tools (vendored from standalone, with fixes it does not have yet: changelog 010)
       Signature/                                           ← 7 Signature tools (vendored from standalone)
       Comparison/    Conversion/    Markdown/
       Merger/        Metadata/      Parser/

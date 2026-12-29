@@ -37,6 +37,7 @@ public static class AnnotationUpdateAnnotationTool
         [Description("Password for protected documents")] string? password = null)
     {
         licenseManager.SetLicense();
+        using var edit = await InPlaceEdit.BeginAsync();
         using var resolved = await resolver.ResolveAsync(file);
 
         try
@@ -59,8 +60,11 @@ public static class AnnotationUpdateAnnotationTool
             if (message != null)
                 target.Message = message;
 
-            if (target is IBox boxed && boxed.Box is { } currentBox && (x.HasValue || y.HasValue || width.HasValue || height.HasValue))
+            if (x.HasValue || y.HasValue || width.HasValue || height.HasValue)
             {
+                if (target is not IBox { Box: { } currentBox } boxed)
+                    return $"Annotation {id} in '{resolved.FileName}' is a {target.Type}, which has no box, so it cannot be moved or resized. Nothing was changed.";
+
                 boxed.Box = new Rectangle(
                     x ?? (int)currentBox.X,
                     y ?? (int)currentBox.Y,
@@ -73,7 +77,7 @@ public static class AnnotationUpdateAnnotationTool
             using var outputMs = new MemoryStream();
             annotator.Save(outputMs);
 
-            var savedPath = await storage.WriteFileAsync(resolved.FileName, outputMs.ToArray(), rewrite: true);
+            var savedPath = await storage.SaveInPlaceAsync(resolved, outputMs.ToArray(), password);
             var prefix = licenseManager.IsLicensed ? string.Empty : "[Evaluation mode] Output may include watermarks.\n\n";
             return prefix + await output.BuildFileOutputAsync(savedPath,
                 $"Updated annotation {id} in '{resolved.FileName}'");
