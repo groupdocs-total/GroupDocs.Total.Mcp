@@ -51,8 +51,8 @@ that matter most inside the bundle:
 | Family | Inherited issue | Owner repo |
 |---|---|---|
 | Signature | QR payload corruption (data integrity); `verify` unusable; expired certs report valid in `verify` and search (signing with one is refused since 26.12.3) | `GroupDocs.Signature.Mcp` |
-| Redaction | zero-match reports success (`erase_metadata` and `redact_image_area` work on PDF in Total's image, checked with 26.12.3) | `GroupDocs.Redaction.Mcp` |
-| Annotation | the five editing tools fail in the standalone server, fixed here (changelog 010); removed annotations and replies stay readable in the file; removed highlights stay visible in PDF files; Word documents lose their password; preview dead on Linux; pictures cannot be annotated on Linux ("Out of memory") | `GroupDocs.Annotation.Mcp` |
+| Redaction | a pattern that also matches an empty text never ends in the engine, refused here (changelog 010); zero-match reports success (`erase_metadata` and `redact_image_area` work on PDF in Total's image, checked with 26.12.3) | `GroupDocs.Redaction.Mcp` |
+| Annotation | removed annotations and replies stay readable in the file, also after `redaction_redact_annotations`; removed highlights stay visible in PDF files; Word documents lose their password; Word documents with an area or point annotation cannot be signed; pictures cannot be annotated on Linux ("Out of memory") | `GroupDocs.Annotation.Mcp` |
 | Watermark | search invents hyperlink watermarks, cannot see image ones | `GroupDocs.Watermark.Mcp` |
 | Metadata | PPTX/PPT dead in the standalone image only: Total's image reads and cleans both (checked with 26.12.3) | `GroupDocs.Metadata.Mcp` |
 | Viewer / Markdown | out-of-range page silently "succeeds" | respective repos |
@@ -95,8 +95,9 @@ that matter most inside the bundle:
 - [ ] Replace it with container-based tests against the published GHCR image. **P1**
 - [x] **Every tool exercised** with 26.12.3, by hand: 157 calls against the image, with a license.
       The annotation tools that failed then are fixed (changelog 010).
-- [ ] **Port the annotation fixes of changelog 010 to `GroupDocs.Annotation.Mcp`**, which has the
-      same code. Until then, copying its tools here again would bring the errors back. **P1**
+- [x] Annotation fixes of changelog 010 ported to `GroupDocs.Annotation.Mcp` (26.12.2).
+- [ ] **Port `RedactionPattern` (changelog 010) to `GroupDocs.Redaction.Mcp`**, which has the same
+      code. Until then, copying its tools here again would bring the error back. **P1**
 - [ ] Per-tool Linux smoke test in image CI — 38 calls, and the only way to catch packaging drift
       between Total's image and the standalone ones. **P1**
 - [ ] Add the two mandatory probes: the **`fileName`-only form**, and a **missing file**. **P1**

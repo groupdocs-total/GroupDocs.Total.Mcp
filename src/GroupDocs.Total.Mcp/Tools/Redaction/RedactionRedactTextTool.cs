@@ -30,6 +30,11 @@ public static class RedactionRedactTextTool
         licenseManager.SetLicense();
         using var resolved = await resolver.ResolveAsync(file);
 
+        if (RedactionPattern.FindProblem(pattern) is { } problem)
+        {
+            return $"Redaction failed: {problem}";
+        }
+
         var loadOptions = new LoadOptions { Password = password };
         using var redactor = new Redactor(resolved.Stream, loadOptions);
 

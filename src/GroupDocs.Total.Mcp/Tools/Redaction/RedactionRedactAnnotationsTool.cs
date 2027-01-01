@@ -31,9 +31,14 @@ public static class RedactionRedactAnnotationsTool
         licenseManager.SetLicense();
         using var resolved = await resolver.ResolveAsync(file);
 
+        if (!deleteAll && pattern != null && RedactionPattern.FindProblem(pattern) is { } problem)
+        {
+            return $"Annotation redaction failed: {problem}";
+        }
+
         GroupDocs.Redaction.Redaction redaction = deleteAll
             ? (pattern != null ? new DeleteAnnotationRedaction(pattern) : new DeleteAnnotationRedaction())
-            : (pattern != null ? new AnnotationRedaction(pattern, replacement) : new AnnotationRedaction(".*", replacement));
+            : new AnnotationRedaction(pattern ?? RedactionPattern.WholeText, replacement);
 
         var loadOptions = new LoadOptions { Password = password };
         using var redactor = new Redactor(resolved.Stream, loadOptions);
